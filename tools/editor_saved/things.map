@@ -1,0 +1,203 @@
+// Game: GMTrenchBroom
+// Format: Valve
+// Generator: TrenchBroom 2026.2 (Build v2026.2 Release Linux)
+// entity 0
+{
+"classname" "worldspawn"
+"mapversion" "220"
+"message" "The \"first\" level"
+"_minlight" "40"
+"_fog_end" "2000"
+"_fog_start" "100"
+"_fog_color" "10 20 30"
+// brush 0
+{
+( -512 -512 -16 ) ( -512 -511 -16 ) ( -512 -512 -15 ) demo/tiles [ 0 1 0 0 ] [ 0 0 -1 0 ] 180 1 1
+( -512 -512 -16 ) ( -512 -512 -15 ) ( -511 -512 -16 ) demo/tiles [ 1 0 0 0 ] [ 0 0 -1 0 ] 180 1 1
+( -512 -512 -16 ) ( -511 -512 -16 ) ( -512 -511 -16 ) demo/tiles [ 1 0 0 0 ] [ 0 -1 0 0 ] 180 1 1
+( 512 512 0 ) ( 512 513 0 ) ( 513 512 0 ) demo/tiles [ 1 0 0 0 ] [ 0 -1 0 0 ] 180 1 1
+( 512 512 0 ) ( 513 512 0 ) ( 512 512 1 ) demo/tiles [ 1 0 0 0 ] [ 0 0 -1 0 ] 180 1 1
+( 512 512 0 ) ( 512 512 1 ) ( 512 513 0 ) demo/tiles [ 0 1 0 0 ] [ 0 0 -1 0 ] 180 1 1
+}
+// brush 1
+{
+( -512 -512 0 ) ( -512 -511 0 ) ( -512 -512 1 ) demo/brick [ 0 1 0 0 ] [ 0 0 -1 0 ] 180 1 1
+( -512 -512 0 ) ( -512 -512 1 ) ( -511 -512 0 ) demo/brick [ 1 0 0 0 ] [ 0 0 -1 0 ] 180 1 1
+( -512 -512 0 ) ( -511 -512 0 ) ( -512 -511 0 ) demo/brick [ 1 0 0 0 ] [ 0 -1 0 0 ] 180 1 1
+( -496 512 128 ) ( -496 513 128 ) ( -495 512 128 ) demo/brick [ 1 0 0 0 ] [ 0 -1 0 0 ] 180 1 1
+( -496 512 128 ) ( -495 512 128 ) ( -496 512 129 ) demo/brick [ 1 0 0 0 ] [ 0 0 -1 0 ] 180 1 1
+( -496 512 128 ) ( -496 512 129 ) ( -496 513 128 ) demo/brick [ 0 1 0 0 ] [ 0 0 -1 0 ] 180 1 1
+}
+// brush 2
+{
+( 0 100 0 ) ( 0 101 0 ) ( 0 100 1 ) demo/brick [ 0 1 0 0 ] [ 0 0 -1 0 ] 180 1 1
+( 0 100 0 ) ( 0 100 1 ) ( 1 100 0 ) demo/brick [ 1 0 0 0 ] [ 0 0 -1 0 ] 180 1 1
+( 0 100 0 ) ( 1 100 0 ) ( 0 101 0 ) demo/brick [ 1 0 0 0 ] [ 0 -1 0 0 ] 180 1 1
+( 64 116 64 ) ( 64 117 64 ) ( 65 116 64 ) demo/brick [ 1 0 0 0 ] [ 0 -1 0 0 ] 180 1 1
+( 64 116 64 ) ( 65 116 64 ) ( 64 116 65 ) demo/brick [ 1 0 0 0 ] [ 0 0 -1 0 ] 180 1 1
+( 64 116 64 ) ( 64 116 65 ) ( 64 117 64 ) demo/brick [ 0 1 0 0 ] [ 0 0 -1 0 ] 180 1 1
+}
+}
+// entity 1
+{
+"classname" "obj_tb_thing"
+"origin" "40 20 30"
+"targetname" "two"
+"target" "nobody"
+"angles" "-30 45 10"
+"title" ""
+"big" "1e3"
+}
+// entity 2
+{
+"classname" "obj_tb_mover"
+"targetname" "gate"
+"height" "-5.5"
+"angle" "-1"
+// brush 0
+{
+( 0 200 0 ) ( 0 201 0 ) ( 0 200 1 ) demo/door [ 0 1 0 0 ] [ 0 0 -1 0 ] 180 1 1
+( 0 200 0 ) ( 0 200 1 ) ( 1 200 0 ) demo/door [ 1 0 0 0 ] [ 0 0 -1 0 ] 180 1 1
+( 0 200 0 ) ( 1 200 0 ) ( 0 201 0 ) demo/door [ 1 0 0 0 ] [ 0 -1 0 0 ] 180 1 1
+( 64 216 96 ) ( 64 217 96 ) ( 65 216 96 ) demo/door [ 1 0 0 0 ] [ 0 -1 0 0 ] 180 1 1
+( 64 216 96 ) ( 65 216 96 ) ( 64 216 97 ) demo/door [ 1 0 0 0 ] [ 0 0 -1 0 ] 180 1 1
+( 64 216 96 ) ( 64 216 97 ) ( 64 217 96 ) demo/door [ 0 1 0 0 ] [ 0 0 -1 0 ] 180 1 1
+}
+}
+// entity 3
+{
+"classname" "obj_tb_mover"
+"origin" "332 332 0"
+"_solid" "0"
+// brush 0
+{
+( 300 300 0 ) ( 300 301 0 ) ( 300 300 1 ) demo/metal [ 0 1 0 0 ] [ 0 0 -1 0 ] 180 1 1
+( 300 300 0 ) ( 300 300 1 ) ( 301 300 0 ) demo/metal [ 1 0 0 0 ] [ 0 0 -1 0 ] 180 1 1
+( 300 300 0 ) ( 301 300 0 ) ( 300 301 0 ) demo/metal [ 1 0 0 0 ] [ 0 -1 0 0 ] 180 1 1
+( 364 364 16 ) ( 364 365 16 ) ( 365 364 16 ) demo/metal [ 1 0 0 0 ] [ 0 -1 0 0 ] 180 1 1
+( 364 364 16 ) ( 365 364 16 ) ( 364 364 17 ) demo/metal [ 1 0 0 0 ] [ 0 0 -1 0 ] 180 1 1
+( 364 364 16 ) ( 364 364 17 ) ( 364 365 16 ) demo/metal [ 0 1 0 0 ] [ 0 0 -1 0 ] 180 1 1
+}
+}
+// entity 4
+{
+"classname" "trigger_once"
+"target" "gate"
+// brush 0
+{
+( -100 -100 0 ) ( -100 -99 0 ) ( -100 -100 1 ) tools/trigger [ 0 1 0 0 ] [ 0 0 -1 0 ] 180 1 1
+( -100 -100 0 ) ( -100 -100 1 ) ( -99 -100 0 ) tools/trigger [ 1 0 0 0 ] [ 0 0 -1 0 ] 180 1 1
+( -100 -100 0 ) ( -99 -100 0 ) ( -100 -99 0 ) tools/trigger [ 1 0 0 0 ] [ 0 -1 0 0 ] 180 1 1
+( -36 -36 64 ) ( -36 -35 64 ) ( -35 -36 64 ) tools/trigger [ 1 0 0 0 ] [ 0 -1 0 0 ] 180 1 1
+( -36 -36 64 ) ( -35 -36 64 ) ( -36 -36 65 ) tools/trigger [ 1 0 0 0 ] [ 0 0 -1 0 ] 180 1 1
+( -36 -36 64 ) ( -36 -36 65 ) ( -36 -35 64 ) tools/trigger [ 0 1 0 0 ] [ 0 0 -1 0 ] 180 1 1
+}
+}
+// entity 5
+{
+"classname" "no_such_object"
+"origin" "1 2 3"
+"score" "5"
+"layer" "6"
+"depth" "7"
+"visible" "0"
+}
+// entity 6
+{
+"classname" "light_spot"
+"origin" "0 0 200"
+"target" "two"
+"light" "500"
+"_cone" "40"
+}
+// entity 7
+{
+"classname" "func_group"
+"_tb_type" "_tb_layer"
+"_tb_name" "Furniture"
+"_tb_id" "1"
+"_tb_layer_sort_index" "0"
+// brush 0
+{
+( 100 0 0 ) ( 100 1 0 ) ( 100 0 1 ) demo/wood [ 0 1 0 0 ] [ 0 0 -1 0 ] 180 1 1
+( 100 0 0 ) ( 100 0 1 ) ( 101 0 0 ) demo/wood [ 1 0 0 0 ] [ 0 0 -1 0 ] 180 1 1
+( 100 0 0 ) ( 101 0 0 ) ( 100 1 0 ) demo/wood [ 1 0 0 0 ] [ 0 -1 0 0 ] 180 1 1
+( 132 32 32 ) ( 132 33 32 ) ( 133 32 32 ) demo/wood [ 1 0 0 0 ] [ 0 -1 0 0 ] 180 1 1
+( 132 32 32 ) ( 133 32 32 ) ( 132 32 33 ) demo/wood [ 1 0 0 0 ] [ 0 0 -1 0 ] 180 1 1
+( 132 32 32 ) ( 132 32 33 ) ( 132 33 32 ) demo/wood [ 0 1 0 0 ] [ 0 0 -1 0 ] 180 1 1
+}
+}
+// entity 8
+{
+"classname" "func_group"
+"_tb_type" "_tb_group"
+"_tb_name" "Table"
+"_tb_id" "2"
+"_tb_linked_group_id" "c190e977-53b6-4601-9d08-ec1d6bfc6a7a"
+"_tb_layer" "1"
+// brush 0
+{
+( 200 0 0 ) ( 200 1 0 ) ( 200 0 1 ) demo/wood [ 0 1 0 0 ] [ 0 0 -1 0 ] 180 1 1
+( 200 0 0 ) ( 200 0 1 ) ( 201 0 0 ) demo/wood [ 1 0 0 0 ] [ 0 0 -1 0 ] 180 1 1
+( 200 0 0 ) ( 201 0 0 ) ( 200 1 0 ) demo/wood [ 1 0 0 0 ] [ 0 -1 0 0 ] 180 1 1
+( 232 32 32 ) ( 232 33 32 ) ( 233 32 32 ) demo/wood [ 1 0 0 0 ] [ 0 -1 0 0 ] 180 1 1
+( 232 32 32 ) ( 233 32 32 ) ( 232 32 33 ) demo/wood [ 1 0 0 0 ] [ 0 0 -1 0 ] 180 1 1
+( 232 32 32 ) ( 232 32 33 ) ( 232 33 32 ) demo/wood [ 0 1 0 0 ] [ 0 0 -1 0 ] 180 1 1
+}
+}
+// entity 9
+{
+"classname" "func_group"
+"_tb_type" "_tb_group"
+"_tb_name" "Inner"
+"_tb_id" "5"
+"_tb_linked_group_id" "8d8c5614-dfa7-4218-9521-e391213d146b"
+"_tb_group" "2"
+}
+// entity 10
+{
+"classname" "obj_tb_thing"
+"origin" "10 20 30"
+"angle" "90"
+"speed_up" "2.5"
+"title" "Hello world"
+"targetname" "one"
+"target" "two"
+"count" "7"
+"color_of" "255 128 0"
+"_tb_group" "5"
+}
+// entity 11
+{
+"classname" "func_group"
+"_tb_type" "_tb_layer"
+"_tb_name" "Notes"
+"_tb_id" "3"
+"_tb_layer_sort_index" "1"
+"_tb_layer_omit_from_export" "1"
+// brush 0
+{
+( 300 0 0 ) ( 300 1 0 ) ( 300 0 1 ) demo/wood [ 0 1 0 0 ] [ 0 0 -1 0 ] 180 1 1
+( 300 0 0 ) ( 300 0 1 ) ( 301 0 0 ) demo/wood [ 1 0 0 0 ] [ 0 0 -1 0 ] 180 1 1
+( 300 0 0 ) ( 301 0 0 ) ( 300 1 0 ) demo/wood [ 1 0 0 0 ] [ 0 -1 0 0 ] 180 1 1
+( 332 32 32 ) ( 332 33 32 ) ( 333 32 32 ) demo/wood [ 1 0 0 0 ] [ 0 -1 0 0 ] 180 1 1
+( 332 32 32 ) ( 333 32 32 ) ( 332 32 33 ) demo/wood [ 1 0 0 0 ] [ 0 0 -1 0 ] 180 1 1
+( 332 32 32 ) ( 332 32 33 ) ( 332 33 32 ) demo/wood [ 0 1 0 0 ] [ 0 0 -1 0 ] 180 1 1
+}
+}
+// entity 12
+{
+"classname" "func_group"
+"_tb_type" "_tb_group"
+"_tb_name" "Inside notes"
+"_tb_id" "4"
+"_tb_linked_group_id" "1f4f8628-34f2-45f8-bcd2-9ebd3957f57c"
+"_tb_layer" "3"
+}
+// entity 13
+{
+"classname" "light"
+"origin" "0 0 100"
+"light" "100"
+"_tb_group" "4"
+}

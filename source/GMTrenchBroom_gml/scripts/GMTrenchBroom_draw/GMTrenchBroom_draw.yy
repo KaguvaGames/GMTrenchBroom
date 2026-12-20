@@ -1,0 +1,10 @@
+{
+  "$GMScript":"v1",
+  "%Name":"GMTrenchBroom_draw",
+  "isCompatibility":false,
+  "isDnD":false,
+  "name":"GMTrenchBroom_draw",
+  "parent":{"name":"GMTrenchBroom","path":"folders/GMTrenchBroom.yy",},
+  "resourceType":"GMScript",
+  "resourceVersion":"2.0",
+}

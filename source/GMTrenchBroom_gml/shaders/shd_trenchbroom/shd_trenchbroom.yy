@@ -1,0 +1,9 @@
+{
+  "$GMShader":"",
+  "%Name":"shd_trenchbroom",
+  "name":"shd_trenchbroom",
+  "parent":{"name":"GMTrenchBroom","path":"folders/GMTrenchBroom.yy",},
+  "resourceType":"GMShader",
+  "resourceVersion":"2.0",
+  "type":1,
+}

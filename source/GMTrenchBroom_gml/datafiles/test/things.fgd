@@ -1,0 +1,10 @@
+// a small list for the self-test
+@baseclass = Named [ targetname(target_source) : "Name" target(target_destination) : "Target" ]
+@PointClass base(Named) color(0 255 0) size(-8 -8 -8, 8 8 8) model({ "path": "x.png" }) = obj_tb_thing : "A thing"
+[
+    speed_up(float) : "Speed" : "1.5" : "How fast"
+    title(string) : "Title" : "a [ b ( c"
+    count(string) : "A number that stays a text" : "7"
+    color_of(color255) : "Colour" : "255 255 255"
+    kind(choices) : "Kind" : 1 = [ 0 : "None" 1 : "Some" ]
+]

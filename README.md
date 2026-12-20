@@ -1,0 +1,84 @@
+# GMTrenchBroom
+
+Levels made with the free editor [TrenchBroom](https://trenchbroom.github.io), in GameMaker. Build rooms, stairs and doors with the mouse, place your own GameMaker objects among them, save, and walk through it. Every function starts with `trenchbroom_`.
+
+- **Reads `.map` files** as they are: Standard, Valve 220 and Quake 3 formats, boxes of any shape, curved patches, entities with all their properties, groups and layers. Nothing to compile first. Textures lie exactly as the editor shows them.
+- **Your objects in the editor:** one line writes TrenchBroom's game configuration from your project. Objects and their Variable Definitions appear in the editor; in the game they become instances with the variables set, and a button already knows its door.
+- **Draws the level** with one simple shader: textures, light of lamps, sun and sky with shadows baked into one picture, fog, glass, water, fences.
+- **Solid:** a walker that slides, climbs steps and rides lifts; exact rays and pushes.
+- **Doors, lifts, triggers** move with one function.
+- **Build while the game runs:** save in the editor and the running game shows it (Windows, macOS, Linux).
+- **A compact file** for the finished game, with shapes and light worked out.
+- **Bridges** to GMRender3D (better graphics) and GMJolt (physics), if you use them. Neither is needed.
+
+It is all GML and three shaders: no native library to build for each platform.
+
+```gml
+// Create
+level = trenchbroom_load("levels/house.map");
+trenchbroom_spawn(level);
+player = new TrenchBroomWalker(level, 0, 0, 10);
+
+// Step
+player.move(speed_x, speed_y, delta_time / 1000000);
+
+// Draw
+trenchbroom_camera(player.x, player.y, player.z + 50, yaw, pitch);
+trenchbroom_draw(level);
+
+// Clean Up
+trenchbroom_free(level);
+```
+
+**Start here:** [from an empty editor to walking in GameMaker in 10 minutes](docs/GUIDE.md). All functions: [docs/API.md](docs/API.md).
+
+## The demo
+
+Open `source/GMTrenchBroom_gml/GMTrenchBroom.yyp` and run it. A small house: a hall, stairs, a door with a button, a lift, a pool behind glass, a garden, lamps and coins. Its level is `datafiles/levels/house.map`.
+
+| | Keyboard and mouse | Gamepad | Touch |
+|---|---|---|---|
+| Walk | W A S D, or the up and down arrows | left stick | drag on the left half |
+| Look | drag with the mouse; left and right arrows, Page Up and Page Down | right stick | drag on the right half |
+| Jump, press | Space, E | A, X | buttons on the screen |
+
+The buttons at the top switch the light, fly, show numbers, and (on a computer) set up TrenchBroom for this project.
+
+## Tested
+
+The self-test checks shapes, texture places, hidden sides, entities, collision, walking at 30, 60 and 144 steps a second, broken files, reloading, pictures, the baked light against rays, and the compact file. What must come out was worked out by a separate Python program. Numbers that must be equal everywhere are added up to one checksum.
+
+| Platform | Passed | Failed | |
+|---|---|---|---|
+| Windows 11 | 388 | 0 | |
+| macOS (Apple silicon) | 388 | 0 | |
+| Linux (Ubuntu, virtual machine) | 388 | 0 | 22 pictures equal to macOS |
+| HTML5 (Edge) | 377 | 0 | fewer checks: a browser can't watch or write files |
+| Android (emulator) | 388 | 0 | see below |
+| iOS (simulator) | 388 | 0 | |
+
+The checksum, 356646434, is the same on all of them. With GMJolt and GMRender3D (Windows): 8 checks each, all passed.
+
+In a browser 22 pictures were compared with macOS: 19 are equal (at most 0.35 % of the dots differ), and three were taken before the textures had arrived, with the same shapes and light.
+
+Against the real editor (TrenchBroom v2026.2 for Linux):
+
+- Its own export of the test shapes has the same texture coordinates at all 396 corners, within 0.000005.
+- Its 3D view of them, compared dot by dot, differed where it draws its grid and on the sides at exactly 45 degrees. Those sides were corrected afterwards and checked with the export and the next line, not with a new picture.
+- 1248 sides at exactly 45 degrees, where the Standard format leaves a choice: 1247 lie as in the editor. The other one is a corner of three equal directions at places with fractions.
+- The configuration written by the demo loads. Objects, variables, textures and the starting level appear; boxes, a start and a door were made with the mouse. A level with a box and a start was saved and is in the self-test; the one with the door was not saved.
+- Four test levels that the editor opened and saved again are in the self-test too: the game finds the same shapes, pictures, properties and patches in them.
+
+On Android, the compiled game data and the included files ran inside an APK that another GameMaker project had already built with the same runtime, because the build computer was too busy. `tools/windows/apk.ps1`, which makes this project's own APK, has not run to the end yet. The demo was looked at on the emulator too: the level shows at the start and after leaving the game and coming back, and the Info and Fly buttons answer taps of 300 and 60 ms. Walking, looking and the other buttons were not tried there.
+
+On the iOS simulator some large triangles close to the camera are missing in the pictures, a fault that other projects saw in that simulator too. The demo was looked at there once, without touching it. Whether a real iPhone draws them has not been tried.
+
+**Not tried:** real phones, the APK script to its end, real gamepads and touch by hand, YYC builds, the editor on Windows and macOS, large levels made by people, Firefox and Safari.
+
+## How it compares
+
+The only other way we found is OzarQ by LemonToast Games, which loads *compiled* Quake levels (`.bsp`) and is a Windows demo in development (checked December 2026).
+
+## Licence
+
+Free for any purpose, also in games you sell, with one line in the credits: see [LICENSE](LICENSE). TrenchBroom is a separate program under the GPL; no part of it is in here. See [LICENSE-THIRD-PARTY.txt](LICENSE-THIRD-PARTY.txt).

@@ -1,0 +1,10 @@
+GMTrenchBroom contains no code, pictures or files of other people.
+
+- The .map reader, the game configuration writer and the .fgd writer were written from descriptions of the file formats. No code of
+  TrenchBroom, of Quake or of any map compiler was used.
+- The pictures in source/GMTrenchBroom_gml/datafiles/textures come out of tools/make_textures.py, the levels out of
+  tools/make_demo_map.py and tools/make_test_maps.py. They have the licence of this repository.
+
+TrenchBroom is a program of its own (GNU General Public License, version 3): https://trenchbroom.github.io. It isn't part of this
+repository. Levels you make with it are yours. GMTrenchBroom isn't made or endorsed by the makers of TrenchBroom, by YoYo Games or
+by id Software.
