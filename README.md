@@ -79,6 +79,11 @@ On the iOS simulator some large triangles close to the camera are missing in the
 
 The only other way we found is OzarQ by LemonToast Games, which loads *compiled* Quake levels (`.bsp`) and is a Windows demo in development (checked December 2026).
 
+## Support
+
+GMTrenchBroom is free, also in games that you sell (see the licence). If it helps your game, you can support Kaguva Games
+on Ko-fi: https://ko-fi.com/kaguva. Tips pay for new extensions and test devices. They are never required.
+
 ## Licence
 
 Free for any purpose, also in games you sell, with one line in the credits: see [LICENSE](LICENSE). TrenchBroom is a separate program under the GPL; no part of it is in here. See [LICENSE-THIRD-PARTY.txt](LICENSE-THIRD-PARTY.txt).
