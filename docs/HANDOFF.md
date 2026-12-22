@@ -24,7 +24,7 @@ Environment variable `GMTRENCHBROOM_AUTOTEST=1`, the argument `-autotest`, `?aut
 
 - `tools/windows/run_windows.ps1 -Work <folder>` builds a copy with Igor and runs it. `run_task.ps1` does the same as a scheduled task, for a computer reached over SSH.
 - `tools/web/run_web.ps1 -Work <folder>` builds for HTML5 and runs it in a hidden Edge.
-- `tools/mac/run_mac.sh`, `tools/mac/run_ios_sim.sh`, `tools/linux/run_linux.sh`, `tools/windows/apk.ps1` (not run to the end yet: put `-Out` and the Android SDK on an NTFS disk, Gradle hardly moves on exFAT).
+- `tools/mac/run_mac.sh`, `tools/mac/run_ios_sim.sh`, `tools/linux/run_linux.sh`, `tools/windows/apk.ps1` (put `-Out` on an NTFS disk: Gradle hardly moves on exFAT).
 - `tools/with_bridges.py <folder with GMJolt and GMRender3D> <new folder>` makes a project with both extensions and the bridge tests.
 
 Build time on a busy computer can pass ten minutes with GMRender3D, because of its many shaders.
@@ -56,6 +56,7 @@ All from TrenchBroom v2026.2 used as a program; its code was not read.
 - A lamp is worked out in six directions. A pixel at exactly 45 degrees between two must belong to one only, or it gets the light twice: bright lines on walls (found 2026-12-19).
 - The light is baked in the first `trenchbroom_draw`, because it needs a Draw event.
 - An object with the same depth as the room's background layer (100) is drawn before it on Android and after it elsewhere: the level was there, but under the background's grey. The self-test draws into surfaces of its own and did not see it. Give the object that draws the level a smaller depth, and look at the demo itself on each platform.
+- Android ends the game when a name that is not proper UTF-8 (Java's form: no 4-byte letters) reaches a file function, but only in a debuggable APK, so a release build or the repacked emulator APK hides it. Texture names go through `__trenchbroom_name_ok` first. Found on the Pixel 9, 2026-12-22.
 - Testing on Android: `adb shell input tap` presses and lets go within one frame, and GameMaker then reports neither held, pressed nor released. Use `input swipe X Y X Y 60`.
 
 ## Ideas

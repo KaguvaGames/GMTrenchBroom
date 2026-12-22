@@ -50,12 +50,14 @@ The self-test checks shapes, texture places, hidden sides, entities, collision, 
 
 | Platform | Passed | Failed | |
 |---|---|---|---|
-| Windows 11 | 388 | 0 | |
-| macOS (Apple silicon) | 388 | 0 | |
-| Linux (Ubuntu, virtual machine) | 388 | 0 | 22 pictures equal to macOS |
-| HTML5 (Edge) | 377 | 0 | fewer checks: a browser can't watch or write files |
-| Android (emulator) | 388 | 0 | see below |
-| iOS (simulator) | 388 | 0 | |
+| Windows 11 | 391 | 0 | |
+| macOS (Apple silicon) | 391 | 0 | |
+| Linux (Ubuntu, virtual machine) | 391 | 0 | 22 pictures equal to macOS |
+| HTML5 (Edge) | 380 | 0 | fewer checks: a browser can't watch or write files |
+| iPhone 13 (real phone) | 391 | 0 | 22 pictures equal to macOS |
+| Pixel 9 (real phone, Android 17) | 391 | 0 | 13 pictures copied out, all equal to macOS |
+| Android (emulator) | 388 | 0 | before the name check, see below |
+| iOS (simulator) | 388 | 0 | before the name check |
 
 The checksum, 356646434, is the same on all of them. With GMJolt and GMRender3D (Windows): 8 checks each, all passed.
 
@@ -69,11 +71,13 @@ Against the real editor (TrenchBroom v2026.2 for Linux):
 - The configuration written by the demo loads. Objects, variables, textures and the starting level appear; boxes, a start and a door were made with the mouse. A level with a box and a start was saved and is in the self-test; the one with the door was not saved.
 - Four test levels that the editor opened and saved again are in the self-test too: the game finds the same shapes, pictures, properties and patches in them.
 
-On Android, the compiled game data and the included files ran inside an APK that another GameMaker project had already built with the same runtime, because the build computer was too busy. `tools/windows/apk.ps1`, which makes this project's own APK, has not run to the end yet. The demo was looked at on the emulator too: the level shows at the start and after leaving the game and coming back, and the Info and Fly buttons answer taps of 300 and 60 ms. Walking, looking and the other buttons were not tried there.
+On the Pixel 9 the self-test ran in the APK that `tools/windows/apk.ps1 -Autotest` makes. Its first run stopped: the test damages a compact file on purpose, a texture name came out with bytes that are not text, and Android ends the whole game when such a name reaches a file function (only apps built for testing check this, so the emulator had passed). Since then texture names that are not proper UTF-8 are treated as missing pictures and never reach the file system; three checks were added for it.
 
-On the iOS simulator some large triangles close to the camera are missing in the pictures, a fault that other projects saw in that simulator too. The demo was looked at there once, without touching it. Whether a real iPhone draws them has not been tried.
+On the emulator, the compiled game data and the included files ran inside an APK that another GameMaker project had already built with the same runtime. The demo was looked at on the emulator too: the level shows at the start and after leaving the game and coming back, and the Info and Fly buttons answer taps of 300 and 60 ms. Walking, looking and the other buttons were not tried there.
 
-**Not tried:** real phones, the APK script to its end, real gamepads and touch by hand, YYC builds, the editor on Windows and macOS, large levels made by people, Firefox and Safari.
+On the iOS simulator some large triangles close to the camera are missing in the pictures, a fault that other projects saw in that simulator too. The real iPhone 13 draws them. The demo was looked at in the simulator once, without touching it.
+
+**Not tried:** the demo on real phones (only the self-test ran there), real gamepads and touch by hand, YYC builds, the editor on Windows and macOS, large levels made by people, Firefox and Safari.
 
 ## How it compares
 

@@ -475,6 +475,25 @@ function t_walk()
 function t_broken()
 {
     var _b = buffer_load("test/things.map"), _text = buffer_read(_b, buffer_text), _n = string_byte_length(_text), _made = 0, _level;
+    // texture names that are not proper text never reach a file call: Android ends the game there (Pixel 9, 2026-12-22)
+    var _bad = buffer_create(8, buffer_grow, 1);
+    buffer_write(_bad, buffer_u8, 0xFF); buffer_write(_bad, buffer_u8, 0xC3); buffer_write(_bad, buffer_u8, 0xE9); buffer_write(_bad, buffer_u8, 0xED); buffer_write(_bad, buffer_u8, 0xA0);
+    buffer_write(_bad, buffer_u8, 0xF0); buffer_write(_bad, buffer_u8, 0x9F); buffer_write(_bad, buffer_u8, 0x98); buffer_write(_bad, buffer_u8, 0x80); buffer_write(_bad, buffer_u8, 0);
+    var _bytes = []; for (var _i = 0; _i < 9; _i++) { buffer_seek(_bad, buffer_seek_start, _i); array_push(_bytes, buffer_read(_bad, buffer_string)); }
+    buffer_delete(_bad);
+    t_ok(__trenchbroom_name_ok("tools/trigger") && __trenchbroom_name_ok("demo/caf\u00E9") && __trenchbroom_name_ok("\u65E5\u672C") && __trenchbroom_name_ok(""), "proper names pass");
+    // a browser turns wrong bytes into U+FFFD, a proper letter: there only the control character is wrong
+    var _web = os_browser != browser_not_a_browser;
+    t_ok((_web || (!__trenchbroom_name_ok("tri" + _bytes[0]) && !__trenchbroom_name_ok(_bytes[2]) && !__trenchbroom_name_ok(_bytes[3]) && !__trenchbroom_name_ok(_bytes[5])
+        && !__trenchbroom_name_ok("\u00E9" + _bytes[2]))) && !__trenchbroom_name_ok("a" + chr(9)), "0xFF, Latin-1, half letters, surrogates, 4-byte letters and controls are refused");
+    var _m = buffer_create(buffer_get_size(_b), buffer_fixed, 1), _at = string_pos("demo/brick", _text) + 5;
+    buffer_copy(_b, 0, buffer_get_size(_b), _m, 0);
+    buffer_poke(_m, _at, buffer_u8, 0xFF); buffer_poke(_m, _at + 1, buffer_u8, 0xFF);
+    _level = trenchbroom_load_buffer(_m);
+    buffer_delete(_m);
+    var _missing = false; if (_level != undefined) for (var _i = 0; _i < array_length(_level.textures); _i++) if (!__trenchbroom_name_ok(_level.textures[_i].name)) _missing = _level.textures[_i].missing;
+    t_ok(_level != undefined && (_missing || _web), "a level with a damaged texture name loads, and that texture is only missing");
+    if (_level != undefined) trenchbroom_free(_level);
     // cut off at many places
     for (var _i = 1; _i <= 40; _i++)
     {

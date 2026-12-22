@@ -31,6 +31,7 @@ function __trenchbroom_texture_find(_level, _t)
 {
     var _parts = string_split(_t.name, "/"), _last = _parts[array_length(_parts) - 1], _folder = _level.options[$ "textures"] ?? "textures";
     if (_t.sprite != -1 && sprite_exists(_t.sprite)) { _t.width = sprite_get_width(_t.sprite); _t.height = sprite_get_height(_t.sprite); }
+    else if (!__trenchbroom_name_ok(_t.name)) _t.sprite = -1;   // a name that is not proper text: Android stops the whole game when it reaches a file call
     else if (_last != "" && asset_get_type(_last) == asset_sprite)
     {
         _t.sprite = asset_get_index(_last);
@@ -69,6 +70,31 @@ function __trenchbroom_texture_find(_level, _t)
         _t.missing = true;
         if ((_t.flags & TrenchBroomMaterial.Shown) != 0) _level.__warn($"there is no picture for the texture \"{_t.name}\"");
     }
+}
+
+/// @ignore true when a name can safely go to the file system: UTF-8 of 1 to 3 bytes a letter, without control characters. Android passes file
+/// names to Java, which ends the game at any other byte (a damaged file, or a .map saved with Latin-1 names). Letters of 4 bytes (emoji) are
+/// refused too: Java's form of UTF-8 has none.
+function __trenchbroom_name_ok(_name)
+{
+    var _n = string_byte_length(_name), _i = 1;
+    while (_i <= _n)
+    {
+        var _c = string_byte_at(_name, _i), _more = 0, _low = 0x80, _high = 0xBF;
+        if (_c < 0x20 || _c == 0x7F) return false;
+        if (_c < 0x80) { _i++; continue; }
+        if (_c >= 0xC2 && _c <= 0xDF) _more = 1;
+        else if (_c >= 0xE0 && _c <= 0xEF) { _more = 2; if (_c == 0xE0) _low = 0xA0; if (_c == 0xED) _high = 0x9F; }
+        else return false;
+        if (_i + _more > _n) return false;
+        for (var _k = 1; _k <= _more; _k++)
+        {
+            var _d = string_byte_at(_name, _i + _k);
+            if (_d < (_k == 1 ? _low : 0x80) || _d > (_k == 1 ? _high : 0xBF)) return false;
+        }
+        _i += _more + 1;
+    }
+    return true;
 }
 
 /// @ignore [width, height] of a .png, from the file itself: a browser gives the picture later. [0, 0] when there is none
