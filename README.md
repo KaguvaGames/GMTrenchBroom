@@ -32,6 +32,20 @@ trenchbroom_free(level);
 
 **Start here:** [from an empty editor to walking in GameMaker in 10 minutes](docs/GUIDE.md). All functions: [docs/API.md](docs/API.md).
 
+## When to use it
+
+**A good choice for:**
+
+- 3D levels with rooms, stairs, doors and lifts, built with the mouse in the free TrenchBroom editor.
+- Placing your own GameMaker objects in a 3D level, with their variables set in the editor.
+- 3D games without a physics engine: a walker, lifts, triggers and shadows baked into the level are included.
+
+**Better with something else:**
+
+- 2D levels: use GameMaker's room editor, or GMTiled and GMLDtk for free outside editors.
+- Wide open landscapes: GMTerrain is made for hills and streams the land while the player walks.
+- Levels built from detailed, rounded models: make them in Blender and bring them in with GMBlender or GMglTF.
+
 ## The demo
 
 Open `source/GMTrenchBroom_gml/GMTrenchBroom.yyp` and run it. A small house: a hall, stairs, a door with a button, a lift, a pool behind glass, a garden, lamps and coins. Its level is `datafiles/levels/house.map`.
