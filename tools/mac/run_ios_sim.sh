@@ -23,7 +23,7 @@ if [ "${2:-}" != RUN_ONLY ]; then
     chmod +x "$APP/$N"; codesign -f -s - --deep "$APP" 2>/dev/null; echo "build ok"
 fi
 [ "${2:-}" = BUILD_ONLY ] && exit 0
-RTI=$(xcrun simctl list runtimes | grep -E "^iOS " | grep -v unavailable | tail -1 | sed -E 's/.* - (com\.apple\.[^ ]+).*/\1/')
+RTI=$(xcrun simctl list runtimes | grep -E "^iOS " | grep -v unavailable | grep -E "SimRuntime\.iOS-[0-9-]+$" | tail -1 | sed -E 's/.* - (com\.apple\.[^ ]+).*/\1/')
 TYPE=$(xcrun simctl list devicetypes | grep -E "^iPhone 17 \(" | head -1 | sed -E 's/.*\((com\.apple\.[^)]+)\).*/\1/')
 [ -n "$TYPE" ] || TYPE=$(xcrun simctl list devicetypes | grep -E "^iPhone 1[5-9] \(" | tail -1 | sed -E 's/.*\((com\.apple\.[^)]+)\).*/\1/')
 U=$(xcrun simctl create "$NAME" "$TYPE" "$RTI"); trap 'xcrun simctl shutdown "$U" 2>/dev/null; xcrun simctl delete "$U" 2>/dev/null' EXIT

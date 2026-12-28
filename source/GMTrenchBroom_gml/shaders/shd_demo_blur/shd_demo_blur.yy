@@ -1,0 +1,9 @@
+{
+  "$GMShader":"",
+  "%Name":"shd_demo_blur",
+  "name":"shd_demo_blur",
+  "parent":{"name":"GMTrenchBroom","path":"folders/GMTrenchBroom.yy",},
+  "resourceType":"GMShader",
+  "resourceVersion":"2.0",
+  "type":1,
+}

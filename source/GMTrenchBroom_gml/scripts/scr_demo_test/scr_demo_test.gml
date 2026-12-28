@@ -793,6 +793,22 @@ function t_house()
     for (var _i = 0; _i < array_length(_level.brushes); _i++) t_sum(t_measure(_level.brushes[_i])[0]);
 }
 
+/// The level the demo opens with: 1558 brushes in 15,892 triangles, lit by a sun through coloured glass
+function t_cathedral()
+{
+    var _level = t_ready("levels/cathedral.map");
+    if (!t_ok(_level != undefined, trenchbroom_last_error())) exit;
+    t_ok(array_length(_level.warnings) == 0, $"warnings: {_level.warnings}");
+    t_ok(array_length(_level.brushes) == 1558, $"brushes: {array_length(_level.brushes)}");
+    var _m = _level.timing;
+    t_log($"INFO the cathedral: {round(_m.all)} ms, light {round(_m.light)} ms, {_level.stats}");
+    var _s = t_view(_level, 300, 14, 62, 3, 12, 1280, 720), _min = 255, _max = 0;
+    for (var _k = 0; _k < 64; _k++) { var _l = t_light(_s, 80 + (_k mod 8) * 160, 45 + (_k div 8) * 90); _min = min(_min, _l); _max = max(_max, _l); }
+    t_ok(_max - _min > 40, $"the nave isn't empty: {_min} to {_max}");
+    t_picture(_s, "cathedral");
+    surface_free(_s);
+}
+
 /// The light picture against rays from the same places to every lamp. Places near the edge of a shadow don't count
 function t_light_rays(_level, _many)
 {

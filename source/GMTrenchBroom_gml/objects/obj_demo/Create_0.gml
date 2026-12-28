@@ -15,7 +15,14 @@ fly = false;
 keys_seen = false;
 want_jump = false;   // from the buttons on the screen
 want_use = false;
-file = "levels/house.map";
+levels = ["levels/cathedral.map", "levels/house.map"];
+which = demo_switch("shots") != "" ? 1 : 0;
+file = levels[which];
+film = demo_switch("show");      // pictures of a way through the cathedral, in the folder show
+film_frames = 0;
+time = 0;
+
+if (film != "") surface_resize(application_surface, 1920, 1080);
 dt = 1 / 60;
 yaw = 0;
 pitch = 0;
@@ -23,6 +30,7 @@ bob = 0;
 eye = 0;            // the eye follows steps softly
 time_load = 0;
 level = undefined;
+glow = undefined;
 walker = undefined;
 shots = [];
 shot = 0;
@@ -34,13 +42,27 @@ if (demo_switch("autotest") != "") { instance_create_depth(0, 0, 0, obj_demo_tes
 open = function()
 {
     var _t = get_timer();
-    level = trenchbroom_load(file);
+    level = trenchbroom_load(file, { light_size: which == 0 ? 8 : 16, light_max: 4096 });
     if (level == undefined) { demo_say(trenchbroom_last_error(), 60); exit; }
     time_load = (get_timer() - _t) / 1000;
     trenchbroom_spawn(level);
     walker = new TrenchBroomWalker(level, 0, 0, 8);
     with (obj_tb_start) { other.walker.x = x; other.walker.y = y; other.walker.z = z; other.yaw = direction; }
     eye = walker.z;
+    glow = new DemoGlow(level);
+};
+
+/// The other level
+next_level = function()
+{
+    trenchbroom_despawn(level);
+    trenchbroom_free(level);
+    glow.clean();
+    which = (which + 1) mod array_length(levels);
+    file = levels[which];
+    coins = 0;
+    pitch = 0;
+    open();
 };
 
 /// E, A, or a tap: what is in front of the player?

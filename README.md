@@ -1,5 +1,7 @@
 # GMTrenchBroom
 
+![A cathedral at evening, one .map file](docs/cathedral.jpg)
+
 Levels made with the free editor [TrenchBroom](https://trenchbroom.github.io), in GameMaker. Build rooms, stairs and doors with the mouse, place your own GameMaker objects among them, save, and walk through it. Every function starts with `trenchbroom_`.
 
 - **Reads `.map` files** as they are: Standard, Valve 220 and Quake 3 formats, boxes of any shape, curved patches, entities with all their properties, groups and layers. Nothing to compile first. Textures lie exactly as the editor shows them.
@@ -56,6 +58,8 @@ Open `source/GMTrenchBroom_gml/GMTrenchBroom.yyp` and run it. A small house: a h
 | Look | drag with the mouse; left and right arrows, Page Up and Page Down | right stick | drag on the right half |
 | Jump, press | Space, E | A, X | buttons on the screen |
 
+A second level, `datafiles/levels/cathedral.map`, is the picture above: a cathedral of 1,558 brushes (15,892 triangles) with arches, columns, coloured windows and 0.15 s of baked light. On a Mac mini (M1) it loads in 1.8 s. `tools/make_cathedral_map.py` writes it, and it opens in the editor like any other level. The glow around the windows is the demo's own shader. Start the demo with `GMTRENCHBROOM_SHOW=1` to save the walk through it as pictures.
+
 The buttons at the top switch the light, fly, show numbers, and (on a computer) set up TrenchBroom for this project.
 
 ## Tested
@@ -64,16 +68,16 @@ The self-test checks shapes, texture places, hidden sides, entities, collision, 
 
 | Platform | Passed | Failed | |
 |---|---|---|---|
-| Windows 11 | 391 | 0 | |
-| macOS (Apple silicon) | 391 | 0 | |
+| Windows 11 | 395 | 0 | with the cathedral (2026-12-27) |
+| macOS (Apple silicon) | 395 | 0 | with the cathedral (2026-12-27) |
 | Linux (Ubuntu, virtual machine) | 391 | 0 | 22 pictures equal to macOS |
-| HTML5 (Edge) | 380 | 0 | fewer checks: a browser can't watch or write files |
+| HTML5 (Edge) | 383 | 0 | with the cathedral (2026-12-27); fewer checks: a browser can't watch or write files |
 | iPhone 13 (real phone) | 391 | 0 | 22 pictures equal to macOS |
 | Pixel 9 (real phone, Android 17) | 391 | 0 | 13 pictures copied out, all equal to macOS |
 | Android (emulator) | 388 | 0 | before the name check, see below |
 | iOS (simulator) | 388 | 0 | before the name check |
 
-The checksum, 356646434, is the same on all of them. With GMJolt and GMRender3D (Windows): 8 checks each, all passed.
+The checksum, 356646434, is the same on all of them. The cathedral has been tried on Windows and macOS only; the other rows are from before it was added. With GMJolt and GMRender3D (Windows): 8 checks each, all passed.
 
 In a browser 22 pictures were compared with macOS: 19 are equal (at most 0.35 % of the dots differ), and three were taken before the textures had arrived, with the same shapes and light.
 

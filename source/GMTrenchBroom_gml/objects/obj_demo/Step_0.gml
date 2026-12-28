@@ -1,10 +1,12 @@
 // a real clock: the same speed at any frame rate
-dt = min(delta_time / 1000000, 0.1);
+dt = film != "" ? 1 / 60 : min(delta_time / 1000000, 0.1);
+time += dt;
+if (film != "" && ++film_frames > 60 * 18) game_end();
 
 // the picture is as large as the window
 if (os_browser != browser_not_a_browser && browser_width > 0 && (browser_width != window_get_width() || browser_height != window_get_height())) window_set_size(browser_width, browser_height);
 var _ww = window_get_width(), _wh = window_get_height();
-if (_ww > 0 && _wh > 0 && (_ww != gw || _wh != gh))
+if (film == "" && _ww > 0 && _wh > 0 && (_ww != gw || _wh != gh))
 {
     gw = _ww;
     gh = _wh;
@@ -109,6 +111,7 @@ var _in = trenchbroom_touching(level, walker.x, walker.y, walker.z, walker.radiu
 for (var _i = 0; _i < array_length(_in); _i++) if (_in[_i].instance != noone) with (_in[_i].instance) if (object_index == obj_tb_message) demo_say(text, 0.5);
 with (obj_tb_coin) if (point_distance_3d(x, y, z, other.walker.x, other.walker.y, other.walker.z + 28) < 44) { other.coins += worth; demo_say($"A coin worth {worth}!", 2); instance_destroy(); }
 
+if (keyboard_check_pressed(ord("N"))) next_level();
 if (keyboard_check_pressed(ord("L"))) lit = !lit;
 if (keyboard_check_pressed(ord("F"))) fly = !fly;
 if (keyboard_check_pressed(ord("I"))) info = !info;

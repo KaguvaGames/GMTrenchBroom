@@ -1,9 +1,16 @@
 var _w = display_get_gui_width(), _h = display_get_gui_height(), _y = 14;
 if (level == undefined) { demo_text(20, 20, said); exit; }
+var _film = glow != undefined && lit ? glow.finish(_w, _h, film != "") : -1;
+if (film != "")
+{
+    if (film_frames > 2 && film_frames mod (film == "quick" ? 90 : 2) == 0 && surface_exists(_film)) surface_save(_film, "show/" + string_replace_all(string_format(film_frames div 2, 4, 0), " ", "0") + ".png");
+    if (film_frames == 60) show_debug_message($"TB: {level.stats.brushes} brushes, {level.stats.triangles} triangles, loaded in {time_load} ms, light {level.timing.light} ms, {level.light_size} pixels, warnings {level.warnings}");
+    exit;
+}
 if (array_length(shots) == 0)
 {
-    var _names = ["Light", "Fly", "Info", "Editor"], _on = [lit, fly, info, level.__watch != undefined], _x = 14;
-    for (var _i = 0; _i < 4; _i++)
+    var _names = ["Light", "Fly", "Info", "Editor", "Next level"], _on = [lit, fly, info, level.__watch != undefined, false], _x = 14;
+    for (var _i = 0; _i < 5; _i++)
     {
         if (demo_button(_x, _y, 110, 54, _names[_i], _on[_i]))
         {
@@ -13,6 +20,7 @@ if (array_length(shots) == 0)
                 case 1: fly = !fly; break;
                 case 2: info = !info; break;
                 case 3: setup_editor(); break;
+                case 4: next_level(); exit;
             }
         }
         _x += 122;

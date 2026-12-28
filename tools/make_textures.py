@@ -97,6 +97,23 @@ def main():
     save("demo/hole_fence", base(64, (150, 156, 164), (32, 24)), al)
     save("demo/glass_blue", base(64, (150, 200, 220), (4, 12)), np.full((64, 64), 255))
     save("demo/water", base(64, (60, 120, 160), (4, 30), (8, 26), (16, 14)))
+    # the cathedral
+    save("demo/lime", blocks(n, 64, 32, 32, 1, (190, 176, 150), (138, 126, 106), 9, 9))
+    a = base(n, (30, 44, 104), (8, 16), (32, 12), (64, 12))
+    y, x = np.mgrid[0:n, 0:n]
+    for cx, cy in ((32, 32), (96, 96)):
+        dx, dy = np.abs(x - cx), np.abs(y - cy)
+        star = np.clip(1.6 - (np.sqrt(dx) + np.sqrt(dy)) / 2.9, 0, 1)[..., None]
+        a = a * (1 - star) + np.array((250, 208, 110)) * star
+    save("demo/vault", a)
+    save("demo/gold", base(64, (214, 164, 72), (4, 26), (16, 22), (32, 16)))
+    # red, with a gold border along x: 128 units across
+    a = base(n, (138, 22, 34), (32, 14), (64, 18))
+    edge = np.minimum(y, n - 1 - y)
+    a = np.where(((edge > 6) & (edge < 11) | (edge > 19) & (edge < 21))[..., None], np.array((214, 160, 70)) + noise(n, 64, 30)[..., None], a)
+    dia = (np.abs((x % 32) - 16) + np.abs(edge - 40) * 1.0 < 7) | (np.abs((x % 64) - 32) + np.abs(edge - 63) < 9)
+    a = np.where(dia[..., None], np.array((190, 126, 56)), a)
+    save("demo/carpet", a)
     # for the tests: red at the top left, green top right, blue bottom left, white bottom right, and a black F in the middle
     im = Image.new("RGB", (64, 64)); d = ImageDraw.Draw(im)
     for c, r in (((220, 40, 40), (0, 0, 31, 31)), ((40, 200, 60), (32, 0, 63, 31)), ((50, 70, 220), (0, 32, 31, 63)), ((240, 240, 240), (32, 32, 63, 63))): d.rectangle(r, fill=c)
