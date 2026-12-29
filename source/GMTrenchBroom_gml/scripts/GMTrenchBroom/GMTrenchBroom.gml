@@ -1,4 +1,4 @@
-// GMTrenchBroom 1.0.0 by Kaguva Games: levels made with the free 3D level editor TrenchBroom, in GameMaker.
+// GMTrenchBroom 1.0.0 by Kaguva: levels made with the free 3D level editor TrenchBroom, in GameMaker.
 // This script has the level, its entities and their properties. Not made or endorsed by the makers of TrenchBroom or by YoYo Games.
 //
 // Places: the editor's (x, y, z) is (x, -y, z) in the game, times the option "scale". z goes up, and an angle of the editor is
