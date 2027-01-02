@@ -13,10 +13,12 @@
 | `..._config` | TrenchBroom's game configuration and .fgd files |
 | `shaders/` | `shd_trenchbroom` draws, `_depth` and `_bake` make the light |
 | `scr_demo`, `obj_demo`, `obj_tb_*` | the demo |
+| `scr_demo_build` | the level that builds itself, sky, sea, lava, dust and the light of the golems (demo) |
+| `scr_demo_film` | films of the demo, picture by picture: `GMTRENCHBROOM_FILM=castle`, `gate`, `golems`, `live`, `forge`, `lift`, `walk` or `cathedral` |
 | `scr_demo_test`, `obj_demo_test` | the self-test |
 | `bridges/` | scripts for GMJolt and GMRender3D, and their tests |
 
-The project files (.yyp, .yy) are written by `tools/gen_project.py`: run it after adding an included file or a resource. `tools/make_textures.py`, `make_demo_map.py` and `make_test_maps.py` write the pictures and levels; `make_api_docs.py` writes `docs/API.md`.
+The project files (.yyp, .yy) are written by `tools/gen_project.py`: run it after adding an included file or a resource. `tools/make_textures.py`, `make_demo_map.py`, `make_castle_maps.py` and `make_test_maps.py` write the pictures and levels; `make_api_docs.py` writes `docs/API.md`.
 
 ## Running the self-test
 

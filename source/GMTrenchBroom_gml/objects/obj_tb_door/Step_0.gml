@@ -1,4 +1,4 @@
-var _dt = min(delta_time / 1000000, 0.1), _was = at;
+var _dt = demo_dt(), _was = at;
 if (opens)
 {
     at = min(height, at + travel * _dt);

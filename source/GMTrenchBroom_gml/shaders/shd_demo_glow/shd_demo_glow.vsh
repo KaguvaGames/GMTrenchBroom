@@ -13,7 +13,7 @@ uniform vec3 u_up;
 void main()
 {
     vec3 p = in_Position;
-    if (in_TextureCoord1.y < 1.5) p += (u_right * (in_TextureCoord0.x - 0.5) + u_up * (0.5 - in_TextureCoord0.y)) * in_TextureCoord1.x;
+    if (in_TextureCoord1.y < 1.5 || abs(in_TextureCoord1.y - 6.0) < 0.2) p += (u_right * (in_TextureCoord0.x - 0.5) + u_up * (0.5 - in_TextureCoord0.y)) * in_TextureCoord1.x;
     gl_Position = gm_Matrices[MATRIX_WORLD_VIEW_PROJECTION] * vec4(p, 1.0);
     v_at = in_TextureCoord0;
     v_kind = in_TextureCoord1;

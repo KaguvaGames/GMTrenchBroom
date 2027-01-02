@@ -19,6 +19,9 @@ DEFS = {
     "obj_tb_button": ("TrenchBroom Brush", [("text", 2, "Press")]),
     "obj_tb_spinner": ("TrenchBroom Brush", [("travel", 0, "40")]),
     "obj_tb_message": ("TrenchBroom Brush", [("text", 2, "Hello")]),
+    "obj_tb_platform": ("TrenchBroom Brush", [("far_x", 0, "0"), ("far_y", 0, "64"), ("seconds", 0, "4"), ("start_at", 0, "0")]),
+    "obj_tb_golem": ("TrenchBroom Brush", [("wake", 0, "0"), ("size", 0, "1")]),
+    "obj_tb_golem_part": ("TrenchBroom Brush", [("part", 2, "head"), ("side", 0, "0")]),
     "obj_tb_start": ("TrenchBroom", []),
     "obj_tb_coin": ("TrenchBroom", [("worth", 1, "1")]),
 }

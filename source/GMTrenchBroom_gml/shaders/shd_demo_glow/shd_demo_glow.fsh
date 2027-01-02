@@ -1,4 +1,4 @@
-// 0: a flame, 1: its halo, 2: a beam of light, 3: a window of coloured glass, 4: a tall window, 5: a rose
+// 0: a flame, 1: its halo, 2: a beam of light, 3: a window of coloured glass, 4: a tall window, 5: a rose, 6: dust, 7: the shadow of something
 precision highp float;
 varying vec2 v_at;
 varying vec2 v_kind;
@@ -66,6 +66,13 @@ vec3 rose(vec2 p, vec2 size)
 void main()
 {
     float kind = v_kind.y, t = u_clock.x;
+    if (kind > 5.5)
+    {
+        float r = length(v_at - 0.5) * 2.0, a = max(0.0, 1.0 - r);
+        a = kind > 6.5 ? a * (2.0 - a) : a * a * (0.6 + 0.8 * soft(v_at * 4.0 + v_more.x * 9.0));
+        gl_FragColor = vec4(v_color, a * v_more.y);
+        return;
+    }
     if (kind > 2.5)
     {
         vec2 p = v_at * v_more;

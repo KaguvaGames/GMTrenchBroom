@@ -1,0 +1,9 @@
+{
+  "$GMShader":"",
+  "%Name":"shd_demo_sea",
+  "name":"shd_demo_sea",
+  "parent":{"name":"GMTrenchBroom","path":"folders/GMTrenchBroom.yy",},
+  "resourceType":"GMShader",
+  "resourceVersion":"2.0",
+  "type":1,
+}

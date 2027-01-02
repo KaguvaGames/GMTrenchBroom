@@ -15,14 +15,21 @@ fly = false;
 keys_seen = false;
 want_jump = false;   // from the buttons on the screen
 want_use = false;
-levels = ["levels/cathedral.map", "levels/house.map"];
+levels = ["levels/cathedral.map", "levels/house.map", "levels/castle.map", "levels/forge.map"];
 which = demo_switch("shots") != "" ? 1 : 0;
 file = levels[which];
 film = demo_switch("show");      // pictures of a way through the cathedral, in the folder show
 film_frames = 0;
+build = undefined;   // DemoBuild while the level builds itself
+lamps = 1;
+around = undefined;  // DemoSky
+dust = new DemoDust();
+shake = 0;
+live = undefined;
+demo_film_init();
 time = 0;
 
-if (film != "") surface_resize(application_surface, 1920, 1080);
+if (film != "") surface_resize(application_surface, film_what != "" ? 2880 : 1920, film_what != "" ? 1620 : 1080);
 dt = 1 / 60;
 yaw = 0;
 pitch = 0;
@@ -42,7 +49,11 @@ if (demo_switch("autotest") != "") { instance_create_depth(0, 0, 0, obj_demo_tes
 open = function()
 {
     var _t = get_timer();
-    level = trenchbroom_load(file, { light_size: which == 0 ? 8 : 16, light_max: 4096 });
+    var _options = { light_size: which == 1 ? 16 : 8, light_max: 4096 };
+    if (film_what == "castle" || film_what == "cathedral") _options.hide_faces = false; // the blocks fly: all their sides are seen
+    // the demo draws the sea and the lava itself
+    if (which > 1) _options.material = function(_name) { return _name == "demo/water" || _name == "demo/lava" ? { flags: TrenchBroomMaterial.Solid } : undefined; };
+    level = trenchbroom_load(file, _options);
     if (level == undefined) { demo_say(trenchbroom_last_error(), 60); exit; }
     time_load = (get_timer() - _t) / 1000;
     trenchbroom_spawn(level);
@@ -50,6 +61,17 @@ open = function()
     with (obj_tb_start) { other.walker.x = x; other.walker.y = y; other.walker.z = z; other.yaw = direction; }
     eye = walker.z;
     glow = new DemoGlow(level);
+    around = new DemoSky(level);
+    build = undefined;
+    lamps = 1;
+};
+
+/// The level builds itself again, block by block
+start_build = function(_seconds)
+{
+    if (build != undefined) build.clean();
+    build = new DemoBuild(level, _seconds);
+    lamps = 0;
 };
 
 /// The other level
@@ -58,6 +80,9 @@ next_level = function()
     trenchbroom_despawn(level);
     trenchbroom_free(level);
     glow.clean();
+    around.clean();
+    if (build != undefined) build.clean();
+    build = undefined;
     which = (which + 1) mod array_length(levels);
     file = levels[which];
     coins = 0;

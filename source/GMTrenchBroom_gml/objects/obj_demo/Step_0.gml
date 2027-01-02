@@ -1,6 +1,18 @@
 // a real clock: the same speed at any frame rate
 dt = film != "" ? 1 / 60 : min(delta_time / 1000000, 0.1);
 time += dt;
+shake *= exp(-9 * dt);
+dust.step(dt);
+if (build != undefined)
+{
+    build.clock += dt;
+    if (film_what == "")
+    {
+        lamps = clamp((build.clock - build.seconds) / 1.5, 0, 1);
+        if (lamps >= 1) { build.clean(); build = undefined; }
+    }
+}
+if (film_what != "") { film_place = demo_film_step(); exit; }
 if (film != "" && ++film_frames > 60 * 18) game_end();
 
 // the picture is as large as the window
@@ -92,7 +104,7 @@ else
     walker.move(_vx, _vy, dt);
     var _far = walker.z - eye;
     eye = (walker.on_ground && abs(_far) < 40) ? eye + _far * (1 - exp(-18 * dt)) : walker.z;
-    if (walker.z < level.z1 - 400) with (obj_tb_start) { other.walker.x = x; other.walker.y = y; other.walker.z = z; other.walker.vz = 0; }
+    if (walker.z < level.z1 - 400 || walker.z < (around.lava ?? (around.sea ?? -infinity)) + 6) with (obj_tb_start) { other.walker.x = x; other.walker.y = y; other.walker.z = z; other.walker.vz = 0; }
 }
 
 // the button in front, or under the finger
@@ -111,6 +123,7 @@ var _in = trenchbroom_touching(level, walker.x, walker.y, walker.z, walker.radiu
 for (var _i = 0; _i < array_length(_in); _i++) if (_in[_i].instance != noone) with (_in[_i].instance) if (object_index == obj_tb_message) demo_say(text, 0.5);
 with (obj_tb_coin) if (point_distance_3d(x, y, z, other.walker.x, other.walker.y, other.walker.z + 28) < 44) { other.coins += worth; demo_say($"A coin worth {worth}!", 2); instance_destroy(); }
 
+if (keyboard_check_pressed(ord("B"))) start_build(6);
 if (keyboard_check_pressed(ord("N"))) next_level();
 if (keyboard_check_pressed(ord("L"))) lit = !lit;
 if (keyboard_check_pressed(ord("F"))) fly = !fly;

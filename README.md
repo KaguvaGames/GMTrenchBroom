@@ -60,6 +60,15 @@ Open `source/GMTrenchBroom_gml/GMTrenchBroom.yyp` and run it. A small house: a h
 
 A second level, `datafiles/levels/cathedral.map`, is the picture above: a cathedral of 1,558 brushes (15,892 triangles) with arches, columns, coloured windows and 0.15 s of baked light. On a Mac mini (M1) it loads in 1.8 s. `tools/make_cathedral_map.py` writes it, and it opens in the editor like any other level. The glow around the windows is the demo's own shader. Start the demo with `GMTRENCHBROOM_SHOW=1` to save the walk through it as pictures.
 
+![The castle of the demo, a level of 953 brushes](docs/castle.jpg)
+
+Two more levels, from `tools/make_castle_maps.py`:
+
+- `castle.map`: a castle on a rock in the sea at sunset, 953 brushes. The red button beside the gate pulls it up, and a lift goes to the roof of the keep.
+- `forge.map`: a hall over a lake of lava with sliding stones and turning blades. Stone golems sleep in its niches and walk after you when you come near. They are brushes too, and can be changed in the editor like a door: body, head, arms and legs are brush entities, and `obj_tb_golem` moves them with `trenchbroom_entity_move`.
+
+**Build** (key B) lets any level put itself together block by block; then its lamps go on. **Next level** (key N) goes round the four levels. Sky, sea, lava, dust and the flying blocks are the demo's own shaders (`scr_demo_build`), not part of GMTrenchBroom: copy what you like.
+
 The buttons at the top switch the light, fly, show numbers, and (on a computer) set up TrenchBroom for this project.
 
 ## Tested
@@ -68,16 +77,16 @@ The self-test checks shapes, texture places, hidden sides, entities, collision, 
 
 | Platform | Passed | Failed | |
 |---|---|---|---|
-| Windows 11 | 395 | 0 | with the cathedral (2026-12-27) |
-| macOS (Apple silicon) | 395 | 0 | with the cathedral (2026-12-27) |
-| Linux (Ubuntu, virtual machine) | 391 | 0 | 22 pictures equal to macOS |
-| HTML5 (Edge) | 383 | 0 | with the cathedral (2026-12-27); fewer checks: a browser can't watch or write files |
+| Windows 11 | 410 | 0 | with the castle and the forge (2027-01-02) |
+| macOS (Apple silicon) | 410 | 0 | with the castle and the forge (2027-01-02) |
+| Linux (Ubuntu, virtual machine) | 410 | 0 | with the castle and the forge (2027-01-02); before them, 22 pictures were equal to macOS |
+| HTML5 (Edge) | 399 | 0 | with the castle and the forge (2027-01-02); fewer checks: a browser can't watch or write files |
 | iPhone 13 (real phone) | 391 | 0 | 22 pictures equal to macOS |
 | Pixel 9 (real phone, Android 17) | 391 | 0 | 13 pictures copied out, all equal to macOS |
 | Android (emulator) | 388 | 0 | before the name check, see below |
 | iOS (simulator) | 388 | 0 | before the name check |
 
-The checksum, 356646434, is the same on all of them. The cathedral has been tried on Windows and macOS only; the other rows are from before it was added. With GMJolt and GMRender3D (Windows): 8 checks each, all passed.
+The checksum, 356646434, is the same on all of them. The cathedral, the castle and the forge have not been tried on phones yet, and nobody has opened the castle and the forge in the editor: the rows of phones, emulator and simulator are from before they were added. With GMJolt and GMRender3D (Windows): 8 checks each, all passed.
 
 In a browser 22 pictures were compared with macOS: 19 are equal (at most 0.35 % of the dots differ), and three were taken before the textures had arrived, with the same shapes and light.
 

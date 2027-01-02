@@ -131,6 +131,32 @@ def main():
     tool("sky", (80, 144, 208), [(14, 40, 50, 40), (22, 30, 42, 30)])
     im = Image.new("RGB", (64, 64), (140, 140, 150)); d = ImageDraw.Draw(im); d.rectangle((0, 0, 31, 31), fill=(160, 160, 170)); d.rectangle((32, 32, 63, 63), fill=(160, 160, 170))
     save("tools/floor", np.asarray(im, dtype=float))
+    # the castle and the forge. Added after the others: the dice of those stay the same
+    a = base(n, (64, 84, 118), (8, 16), (64, 12))
+    for r in range(8):                                     # slates
+        for c in range(9):
+            x0, y0, shade = c * 16 + (r % 2) * 8 - 8, r * 16, rng.uniform(-14, 14)
+            for yy in range(16):
+                for xx in range(16):
+                    v = np.array((70, 92, 128)) + shade + (7 - yy) * 1.1
+                    if yy > 12 - 0.09 * (xx - 7.5) ** 2 and yy > 11: v = v * 0.62
+                    if xx == 0: v = v * 0.72
+                    a[y0 + yy, (x0 + xx) % n] = v
+    save("demo/roof", a + noise(n, 64, 12)[..., None])
+    a = base(n, (112, 104, 102), (4, 34), (8, 30), (16, 26), (32, 22), (64, 26))
+    crack = np.abs(noise(n, 8, 2.0) + noise(n, 16, 0.9)) < 0.045
+    save("demo/rock", np.where(crack[..., None], a * 0.62, a))
+    v = np.abs(noise(n, 6, 2.0) + noise(n, 14, 0.9))
+    k = np.clip(1 - v / 0.34, 0, 1)[..., None]
+    save("demo/lava", np.array((110, 22, 8)) * (1 - k) + np.array((255, 196, 60)) * k ** 1.3 + np.array((120, 40, 0)) * (k * (1 - k) * 2) + noise(n, 32, 20)[..., None])
+    a = base(n, (150, 26, 40), (64, 16), (32, 10))         # a banner: a gold border and a crown
+    edge = np.minimum(np.minimum(x, n - 1 - x), np.minimum(y, n - 1 - y))
+    gold = np.array((232, 180, 76)) + noise(n, 64, 20)[..., None]
+    crown = (y > 66) & (y < 82) & (abs(x - 64) < 30) | (y > 40) & (y <= 66) & (np.abs((x - 34) % 20 - 10) < (y - 40) * 0.40) & (abs(x - 64) < 30)
+    save("demo/banner", np.where(((edge > 5) & (edge < 12) | crown)[..., None], gold, a))
+    a = base(64, (74, 78, 90), (8, 18), (32, 18)); a[:, :2] += 18; a[:, -2:] -= 18
+    save("demo/iron", a)
+    save("demo/eye", base(32, (120, 240, 255), (4, 10)))
     total = sum(os.path.getsize(os.path.join(b, f)) for b, _, fs in os.walk(D) for f in fs)
     print("pictures:", total, "bytes")
 

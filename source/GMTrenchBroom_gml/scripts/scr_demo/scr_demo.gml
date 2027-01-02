@@ -26,6 +26,9 @@ function demo_switch(_name)
     return "";
 }
 
+/// Seconds for this step. In a film each picture is 1/60 of a second, however long it takes to draw
+function demo_dt() { return instance_exists(obj_demo) && obj_demo.film != "" ? 1 / 60 : min(delta_time / 1000000, 0.1); }
+
 function demo_is_phone() { return os_type == os_android || os_type == os_ios; }
 
 function demo_text(_x, _y, _text, _size = 1.3, _color = c_white, _align = fa_left)

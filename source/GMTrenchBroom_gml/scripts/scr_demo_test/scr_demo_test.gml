@@ -809,6 +809,90 @@ function t_cathedral()
     surface_free(_s);
 }
 
+/// The castle: everything of it is there, somebody can walk in when the gate is up and ride to the roof, and it builds itself of all its triangles
+function t_castle()
+{
+    var _level = t_ready("levels/castle.map", { light: false });
+    if (!t_ok(_level != undefined, trenchbroom_last_error())) exit;
+    t_ok(array_length(_level.warnings) == 0 && array_length(_level.brushes) == 953, $"castle: {array_length(_level.brushes)} brushes, warnings {_level.warnings}");
+    trenchbroom_spawn(_level);
+    t_ok(instance_number(obj_tb_door) == 1 && instance_number(obj_tb_lift) == 1 && instance_number(obj_tb_button) == 1, "its gate, lift and button");
+    var _w = new TrenchBroomWalker(_level, -500, 0, 10), _gate = obj_tb_door.tb_entity, _lift = obj_tb_lift.tb_entity;
+    t_go(_w, 190, 0, 4);
+    t_ok(_w.x < 10 && _w.x > -40, $"the gate is closed: {_w.x}");
+    trenchbroom_entity_move(_gate, 0, 0, 190);
+    t_go(_w, 190, 0, 1.5);
+    t_ok(_w.x > 150, $"the gate is open: {_w.x}");
+    _w.y = -100;
+    t_go(_w, 190, 0, 1.6);
+    _w.y = 0;
+    t_go(_w, 190, 0, (880 - _w.x) / 190);
+    t_ok(abs(_w.x - 880) < 12 && _w.on_ground && _w.ground == _lift, $"on the lift: {_w.x} {_w.z}");
+    for (var _i = 1; _i <= 240; _i++) { trenchbroom_entity_move(_lift, 0, 0, _i * 432 / 240); _w.move(0, 0, 1 / 60); }
+    t_ok(_w.z > 430, $"on the roof: {_w.z}");
+    trenchbroom_entity_move(_gate, 0, 0, 0);
+    trenchbroom_entity_move(_lift, 0, 0, 0);
+    var _b = new DemoBuild(_level, 4), _have = 0, _want = 0, _n = 0;
+    for (var _i = 0; _i < array_length(_b.meshes); _i++) _have += vertex_get_number(_b.meshes[_i].vertices);
+    for (var _i = 0; _i < array_length(_level.entities); _i++) for (var _k = 0; _k < array_length(_level.entities[_i].meshes); _k++) _want += _level.entities[_i].meshes[_k].count;
+    t_ok(_have == _want && _have > 10000, $"it builds itself of {_have} corners, the level has {_want}");
+    // when all blocks are in their places the two pictures are the same shapes
+    var _s = [];
+    for (var _i = 0; _i < 3; _i++)
+    {
+        _s[_i] = surface_create(320, 180);
+        surface_set_target(_s[_i]);
+        draw_clear(c_black);
+        trenchbroom_camera(-760, 420, 300, point_direction(-760, 420, 420, 0), -8, 74);
+        _b.clock = _i == 0 ? 0 : 100;
+        if (_i < 2) _b.draw(1); else trenchbroom_draw(_level, 1);
+        surface_reset_target();
+        t_picture(_s[_i], "castle_build_" + string(_i));
+    }
+    var _same = 0, _far = 0;
+    for (var _i = 0; _i < 800; _i++)
+    {
+        var _x = (_i mod 40) * 8 + 4, _y = (_i div 40) * 9 + 4, _a = t_light(_s[1], _x, _y), _c = t_light(_s[2], _x, _y);
+        if ((_a > 6) == (_c > 6)) _same++;
+        if ((t_light(_s[0], _x, _y) > 6) != (_c > 6)) _far++;
+    }
+    t_ok(_same >= 790, $"the built level looks like the level: {_same} of 800 places");
+    t_ok(_far > 40, $"and before it is built it doesn't: {_far}");
+    for (var _i = 0; _i < 3; _i++) surface_free(_s[_i]);
+    _b.clean();
+    trenchbroom_despawn(_level);
+    trenchbroom_free(_level);
+}
+
+/// The forge: golems with all their parts, and stones that carry somebody over the lava
+function t_forge()
+{
+    var _level = trenchbroom_load("levels/forge.map", { light: false });
+    if (!t_ok(_level != undefined, trenchbroom_last_error())) exit;
+    t_ok(array_length(_level.warnings) == 0 && array_length(_level.brushes) == 689, $"forge: {array_length(_level.brushes)} brushes, warnings {_level.warnings}");
+    trenchbroom_spawn(_level);
+    var _all = true;
+    with (obj_tb_golem) if (array_length(parts) != 5) _all = false;
+    t_ok(instance_number(obj_tb_golem) == 9 && instance_number(obj_tb_golem_part) == 45 && _all, $"{instance_number(obj_tb_golem)} golems of {instance_number(obj_tb_golem_part)} parts");
+    with (obj_tb_golem) if (targetname == "king")
+    {
+        // moved and turned half around: the head goes with the body
+        x -= 300;
+        facing += 180;
+        pose(0);
+        for (var _i = 0; _i < 5; _i++) if (parts[_i].part == "head") t_ok(abs(parts[_i].tb_entity.move_x + 300) < 1, $"the head went along: {parts[_i].tb_entity.move_x}");
+    }
+    with (obj_tb_platform)
+    {
+        if (abs(tb_entity.x - 465) > 3) continue;
+        var _w = new TrenchBroomWalker(_level, 465, 0, 2), _y = 0;
+        repeat (50) { clock += 1 / 60; trenchbroom_entity_move(tb_entity, 0, -far_y * dsin(clock / seconds * 360), 0); _w.move(0, 0, 1 / 60); _y = max(_y, abs(_w.y)); }
+        t_ok(_y > 50 && _w.on_ground && _w.ground == tb_entity, $"a stone carries: {_y}");
+    }
+    trenchbroom_despawn(_level);
+    trenchbroom_free(_level);
+}
+
 /// The light picture against rays from the same places to every lamp. Places near the edge of a shadow don't count
 function t_light_rays(_level, _many)
 {
